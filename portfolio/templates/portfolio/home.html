@@ -1,0 +1,36 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Главная | Портфолио{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="tag">Дизайнер • Фотограф • Скинмейкер • Рендермейкер</p>
+    <h1>Создаю визуал, который запоминается.</h1>
+    <p>Здесь ты найдешь мои свежие работы и проекты. Всё оформлено в удобной системе, которую можно обновлять прямо на сайте.</p>
+    <a class="btn" href="{% url 'portfolio' %}">Открыть портфолио</a>
+</section>
+
+<section class="preview-grid">
+    <article>
+        <h2>Последние работы</h2>
+        <ul>
+            {% for work in latest_works %}
+                <li>{{ work.title }}</li>
+            {% empty %}
+                <li>Пока работ нет — добавь первую на странице портфолио.</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article>
+        <h2>Последние проекты</h2>
+        <ul>
+            {% for project in latest_projects %}
+                <li>{{ project.title }}</li>
+            {% empty %}
+                <li>Пока проектов нет — добавь первый на странице портфолио.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}
